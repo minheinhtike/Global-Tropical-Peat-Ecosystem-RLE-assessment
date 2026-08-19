@@ -1,0 +1,489 @@
+---
+title: "Indonesia Tropical Peat Forest Red List of Ecosystems Assessment"
+subtitle: "Ecosystem-unit summaries, methods, GitHub Repository"
+author: "Min Hein Htike"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: false
+    theme: sandstone
+    highlight: tango
+bibliography: references.bib
+csl: apa.csl
+link-citations: true
+---
+
+```{=html}
+<style>
+:root {
+  --peat-dark: #163a2a;
+  --peat-green: #2f6b4f;
+  --peat-light: #edf5ef;
+  --text-dark: #263238;
+}
+
+/* Header image */
+.header-image {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 14px;
+  margin: 0 0 30px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.header-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.header-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(14, 54, 37, 0.88),
+    rgba(14, 54, 37, 0.50),
+    rgba(14, 54, 37, 0.10)
+  );
+}
+
+.header-overlay {
+  position: absolute;
+  z-index: 2;
+  left: 45px;
+  bottom: 42px;
+  max-width: 760px;
+  color: white;
+}
+
+.header-overlay h1 {
+  color: white;
+  font-size: 2.45em;
+  font-weight: 700;
+  margin: 0 0 12px 0;
+}
+
+.header-overlay p {
+  font-size: 1.18em;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Regional assessment cards */
+.assessment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 18px;
+  margin: 1.4rem 0 2rem 0;
+}
+
+.assessment-card {
+  background: white;
+  border: 1px solid #d9e6dc;
+  border-top: 6px solid var(--peat-green);
+  border-radius: 10px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.07);
+}
+
+.assessment-card h3 {
+  margin-top: 0;
+  color: var(--peat-dark);
+}
+
+.assessment-card p {
+  color: var(--text-dark);
+  min-height: 55px;
+}
+
+.status {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 4px 10px;
+  color: white;
+  font-size: 0.8em;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.status-cr { background: #b71c1c; }
+.status-en { background: #d46a00; }
+.status-lc { background: #2e7d32; }
+
+.btn-assessment {
+  display: inline-block;
+  background: var(--peat-dark);
+  color: white !important;
+  text-decoration: none;
+  padding: 8px 13px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.btn-assessment:hover {
+  background: var(--peat-green);
+  text-decoration: none;
+}
+
+.note-box {
+  background: #fff8e1;
+  border-left: 5px solid #e0a800;
+  padding: 15px 18px;
+  margin: 20px 0;
+  border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+  .header-image {
+    height: 260px;
+  }
+
+  .header-overlay {
+    left: 25px;
+    right: 20px;
+    bottom: 28px;
+  }
+
+  .header-overlay h1 {
+    font-size: 1.65em;
+  }
+
+  .header-overlay p {
+    font-size: 1em;
+  }
+}
+</style>
+```
+
+::: header-image
+```{=html}
+<img src="images/peatland_header.png"
+       alt="Indonesian tropical peatland landscape">
+```
+
+```{=html}
+<style>
+a {
+  color: #2f6b4f;
+}
+
+a:hover {
+  color: #163a2a;
+}
+</style>
+```
+:::
+
+# About this assessment
+
+Indonesia’s tropical peatland ecosystems includes tropical peat forest and flooded forest (FT1.1), that support important biodiversity, carbon storage and hydrological functions. This repository documents a transparent and reproducible Red List of Ecosystems assessment across major Indonesian island regions.
+
+The assessment examines ecosystem collapse risk using:
+
+-   **Criterion A:** Reduction in geographic distribution\
+-   **Criterion B:** Restricted geographic distribution\
+-   **Criterion C:** Environmental degradation\
+-   **Criterion D:** Disruption of biotic processes
+
+::: note-box
+<strong>Assessment status:</strong> The categories shown on this page are preliminary analytical outputs and remain subject to technical review, expert consultation and formal IUCN RLE review.
+:::
+
+# Repository structure
+
+``` text
+Indonesia_Peatland_RLE/
+├── index_homepage.Rmd
+├── index.html
+├── images/
+│   └── peatland_header.jpg
+├── assessments/
+│   ├── Kalimantan_v01.html
+│   ├── Maluku_v01.html
+│   ├── Papua_v01.html
+│   └── Sumatra_v01.html
+├── scripts/
+├── data/
+├── outputs/
+└── references/
+```
+
+# Introduction
+
+Indonesia contains some of the world’s most extensive tropical peat forest ecosystems, which support distinctive peat-swamp forests, major carbon stores, freshwater regulation, biodiversity, and the livelihoods and cultural values of local and Indigenous communities [@miettinen2010]. Their ecological functioning depends on permanently waterlogged organic soils, intact forest structure, and hydrological processes that enable peat accumulation and limit decomposition. However, peat forest ecosystems across Indonesia are increasingly exposed to land conversion, drainage, fire, logging, infrastructure development, and climate-related pressures [@dohong2017a; @harrison2020b].
+
+This repository presents spatially explicit regional assessments of Indonesian tropical peat forest and flooded forest ecosystems ([TF1.1 in IUCN Global Ecosystem Typology](https://global-ecosystems.org/explore/groups/TF1.1)) using the **IUCN Red List of Ecosystems (RLE)** framework. The assessments evaluate ecosystem-level risk of collapse under four RLE criteria: reduction in geographic distribution (Criterion A), restricted geographic distribution (Criterion B), environmental degradation (Criterion C), and disruption of biotic processes (Criterion D). The analyses integrate annual land-cover data, mapped peat forest ecosystem extent, hydrological indicators, soil-moisture data, and forest-condition transition data sets to provide a transparent and reproducible evidence base.
+
+Five regional peat forest ecosystem assessment units are included: the Tropical Peat Forest Ecosystems of **Sumatra, Kalimantan, Maluku, and Papua**, together with the geographically distinct **Tropical Inland Peat Forest Ecosystem of Papua**. These units differ in their ecological setting, spatial configuration, exposure to threats, and current condition. Separating inland Papua peat forest ecosystems from the broader Papua peatland ecosystem allows the assessment to reflect their distinct inland hydrology, geomorphology, geographic restriction, and species composition.
+
+The assessments indicate substantial variation in ecosystem risk across Indonesia. These outcomes should be interpreted as preliminary-stage results based on the currently available spatial data and indicators. They provide a foundation for technical review, targeted field validation, improved historical baselines, and future refinement through engagement with national and local experts.
+
+This GitHub repository provides the assessment workflow, source code, spatial inputs, maps, analytical outputs, and rendered reports. It is intended to support transparency, reproducibility, collaboration, and continued improvement of the Indonesian tropical peat forest ecosystem assessments.
+
+## Ecosystem Components and Drivers
+
+Tropical peat forest ecosystems are characterized by their ability to maintain water-saturated, anaerobic conditions, which suppress decomposition and allow for the accumulation of vast carbon stocks over millennia [@choy2025; @anshari2010]. Key abiotic drivers include hydrology, which governs carbon storage dynamics, and geomorphology, which shapes the dome-like structures of these peat forest ecosystems [@akhmadkadir2020a; @sumawijaya2006a].
+
+## Anthropogenic Threats and Degradation Pathways
+
+The primary driver of degradation in Indonesian peat forest ecosystems is artificial drainage for agricultural conversion, which lowers the water table and exposes the peat to aerobic decomposition [@evans2019; @hooijer2012b].
+
+-   **Drainage and Subsidence:** The lowering of the water table triggers rapid "primary" subsidence due to dewatering and consolidation, followed by "secondary" subsidence caused by oxidation and microbial decomposition of organic matter [@evans2019; @hooijer2012b].
+
+-   **Fire Dynamics:** Drained, degraded peat forest ecosystems are highly susceptible to wildfires. These fires often involve deep-seated combustion of the peat itself, releasing globally significant quantities of greenhouse gases, particularly during El Niño events[@terzano2023b; @nurhayati2021].
+
+-   **Land Use Change:** The conversion of peat swamp forests to industrial plantations (oil palm and pulpwood) and smallholder agriculture has dramatically reduced the extent of pristine ecosystems. By 2015, only 29% of peat forest ecosystems in Sumatra and Kalimantan remained covered by peat swamp forest [@miettinen2010b].
+
+## Conceptual Model of Ecosystem Risk
+
+In the context of the IUCN RLE, ecosystem collapse is defined as a significant transformation where the ecosystem loses its defining features and is replaced by a novel ecosystem (IUCN, 2016). For Indonesian peat forest ecosystems, this process is characterized by:
+
+1.  **Reduction in Geographic Distribution (Criterion A):** Continued loss of peat swamp forest cover to managed land-use types [@miettinen2016].
+
+2.  **Environmental Degradation (Criterion C):** Lowering of water tables, subsidence, and loss of soil organic carbon [@evans2019; @akhmadkadir2020a].
+
+3.  **Disruption of Biotic Processes (Criterion D):** Loss of biodiversity and ecosystem functioning, including the decline of native biota as habitat connectivity and quality are compromised [@yule2010c; @posaa].
+
+# Criteria Assessment {.tabset}
+
+Clean R scripts for the criterion assessment can be found [here](https://github.com/minheinhtike/Global-Tropical-Peat-Ecosystem-RLE-assessment.git).
+
+![](images/clipboard-3978547540.png)
+
+***Figure 1.** Workflow for the IUCN Red List of Ecosystems assessment of Indonesian tropical peat forest ecosystems.*
+
+## Criterion A: Reduction in Geographic Distribution
+
+Criterion A evaluates the risk of collapse based on the decline of the ecosystem's geographic extent over standardized timeframes. We utilized the MapBiomas Indonesia annual land cover dataset (Class 76; 30 m resolution), covering the period from 1990 to 2024.
+
+-   **Temporal Extrapolation:** As the observational record (34 years) is shorter than the IUCN-mandated 50-year assessment window, we applied an exponential decay model to estimate the rate of change. This was implemented using the `redlistr` package in R (Murray et al., 2017), which constrains projections to prevent extent from falling below zero (Keith et al., 2024).
+
+-   **Sub-criterion A1 (Past 50 years: 1974–2024):** We projected the observed annual rate of decline from 1990–2024 backwards to 1974.
+
+-   **Sub-criterion A2b (Future 50 years: 2024–2074):** Future projections were modeled under a "business-as-usual" scenario, maintaining current drivers of degradation (e.g., infrastructure development, drainage).
+
+-   **Sub-criterion A3 (Historical: 1750–2024):** This evaluates change from a pre-industrial baseline. We assumed that presence of peatland soil in Indonesia indicates historical tropical peat forest (or certain Mangroves). By excluding the Mangrove area we can infer the historical decline by comparing current extent with current distribution of peat soil. 
+
+## Criterion B: Restricted Geographic Distribution
+
+Criterion B assesses whether the ecosystem is sufficiently restricted to be prone to collapse from stochastic events. We utilized two primary metrics:
+
+1.  **Extent of Occurrence (EOO):** Calculated as the minimum convex polygon (MCP) encompassing all current occurrences.
+
+2.  **Area of Occupancy (AOO):** Calculated using a standard $10\text{ km} \times 10\text{ km}$ grid (IUCN, 2024).
+
+To ensure spatial integrity, all calculations were performed in the EASE-Grid 2.0 (EPSG:6933) equal-area projection, ensuring that all grid cells maintain a constant area of $100\text{ km}^2$. This is essential for compliance with the IUCN RLE spatial mapping protocols (Keith et al., 2024).
+
+## Criterion C: Environmental Degradation
+
+Criterion C quantifies the spatial extent and severity of degradation in abiotic conditions. Tropical peatland stability is inherently linked to hydrological integrity; therefore, we defined collapse thresholds based on recognized ecological tipping points:
+
+-   **Water Table Depth (WTD):** A threshold of $1.0\text{ m}$ below the surface was used. Lowering the water table beyond this point causes irreversible peat oxidation and subsidence (Hooijer et al., 2010; Evans et al., 2022).
+
+-   **Soil Moisture:** Using ERA5-Land reanalysis data, a threshold of $0.15\text{ m}^3/\text{m}^3$ in the root zone was established as the limit for maintaining hydrophytic peat-forming vegetation (Dadap et al., 2021).
+
+## Criterion D: Disruption of Biotic Processes
+
+Criterion D addresses the decline of biotic interactions and structural complexity. We utilized the Joint Research Centre (JRC) Tropical Moist Forest (TMF) dataset to quantify degradation.
+
+-   **Severity Weights:** We assigned relative severity (RS) scores based on the degree of transition:
+
+    -   **RS** $\ge 50\%$: Assigned to transitions from undisturbed forest to degraded or secondary forest.
+
+    -   **RS** $\ge 80\%$: Assigned to complete conversion (deforestation) to agro-industrial land use (Arifanti et al., 2021).
+
+## Uncertainty and Limitations
+
+Assessment uncertainty is categorized into data limitations and modeling assumptions. The use of an exponential model for Criterion A assumes constant pressure; however, if conservation policies (e.g., peatland moratoria) effectively mitigate drivers, this approach may overstate risk. Conversely, satellite-based assessments often fail to capture "cryptic" degradation, such as peat subsidence or subsurface drainage impacts that occur well beyond the physical edge of visible deforestation (Evans et al., 2022).
+
+# Summary of Preliminary Result
+
+The category results presented below are not the final results, they are just the prliminary results and it need to be validated by national experts and localized available data.
+
+The regional assessments of Indonesian tropical peat forest ecosystems identified substantial variation in ecosystem risk across the archipelago. Applying the IUCN Red List of Ecosystems (RLE) principle that the overall category reflects the highest assessed risk category across the criteria, Sumatra peat forest ecosystems were assessed as Critically Endangered (CR), Kalimantan and Maluku peat forest ecosystems as Endangered (EN), coastal and lowland Papua peat forest ecosystems as Least Concern (LC), and the distinct Inland Papua peat forest ecosystem as Endangered (EN).
+
+## [Sumatra](assessments/Sumatra_v01.html)
+
+Sumatran peat forest ecosystems showed the highest level of ecosystem risk. They were assessed as Critically Endangered under Criterion A for past and projected reduction in geographic distribution, and under Criterion D for disruption of biotic processes. These outcomes indicate severe historical conversion, fragmentation, and ecological disruption, consistent with widespread loss of peat-swamp forest condition and peatland function. Although the currently available hydrological indicators resulted in Least Concern outcomes under Criterion C, the overall CR classification reflects the severity of distributional decline and biotic disruption.
+
+## [Kalimanta](assessments/Kalimantan_v01.html)
+
+Kalimantan peat forest ecosystems were assessed as Endangered, primarily because of substantial past and projected future reductions in geographic distribution under Criterion A. The remaining assessed indicators under Criteria B, C, and D were classified as Least Concern. This result indicates that, despite the continued broad distribution of peat forest ecosystems in Kalimantan, extensive historical ecosystem loss has placed the ecosystem at high risk and highlights the importance of protecting remaining intact peat-swamp forest landscapes.
+
+## [Maluku](assessments/Maluku_v01.html)
+
+Maluku peat forest ecosystems were assessed as Endangered because of their restricted geographic distribution. The ecosystem had a relatively small extent of occurrence and area of occupancy, indicating high vulnerability to geographically concentrated threats. Although Criteria A, C, and D were assessed as Least Concern using the currently available indicators, the limited and fragmented distribution of peat forest ecosystems across Maluku increases their sensitivity to local land conversion, drainage, fire, and cumulative degradation.
+
+## [Papua](assessments/Papua_v01.html)
+
+The broader Papua peatland ecosystem was assessed as Least Concern overall. Available analyses under Criteria A, B, C, and D indicated no evidence of ecosystem-wide reduction in distribution, hydrological degradation, or disruption of biotic processes sufficient to meet threatened thresholds. Papua therefore retains a comparatively extensive and relatively intact peatland resource. The LC result should be interpreted cautiously in light of emerging pressures from infrastructure development, logging, drainage, agricultural expansion, and fire.
+
+## [Inland Papua](assessments/Inland_Papua_v01.html)
+
+In contrast, the Inland Papua peat forest ecosystem was assessed as Endangered. This ecosystem is a geographically distinct inland peat-swamp system of approximately 7,000 km², concentrated in the Mamberamo, Digul, Asmat, and Mappi inland lowlands. Its extent remained relatively stable between 1990 and 2024, with Criterion A assessed as Least Concern. Similarly, hydrological degradation under Criterion C and disruption of biotic processes under Criterion D were assessed as Least Concern, indicating that most of the ecosystem retained relatively intact forest cover and that severe degradation was spatially limited. However, the ecosystem had an estimated extent of occurrence of 15,578.23 km², meeting the Endangered threshold under Criterion B1. Its area of occupancy was 132 occupied 10 × 10 km cells, corresponding to Least Concern under Criterion B2. The Inland Papua EN outcome is therefore driven by its restricted overall geographic envelope rather than widespread ecosystem degradation or loss.
+
+The Inland Papua assessment should be interpreted with particular care because a fully defensible Criterion B listing requires evidence of at least one associated condition, such as continuing decline, severe fragmentation, or a small number of threat-defined locations. The restricted EOO is nonetheless an important warning signal, especially given the ecosystem’s sensitivity to canalization, roads, drainage, logging, fire, and agricultural encroachment. Targeted monitoring of these threats, alongside field validation of water-table conditions, peat depth, forest condition, and land-use change, is needed to strengthen the final assessment.
+
+**Tables**
+
+```{r regional-summary-results, echo=FALSE, message=FALSE, warning=FALSE}
+library(dplyr)
+library(knitr)
+library(kableExtra)
+
+regional_results <- tibble::tribble(
+  ~Ecosystem, ~Criterion_A, ~Criterion_B, ~Criterion_C, ~Criterion_D, ~Overall_Category, ~Primary_driver,
+
+  "Sumatra peat forest ecosystems",
+  "CR (A1, A2b); DD (A3)",
+  "LC",
+  "LC",
+  "EN (D1, D2b); DD (D3)",
+  "CR",
+  "Severe reduction in geographic distribution and disruption of biotic processes",
+
+  "Kalimantan peat forest ecosystems",
+  "EN (A1, A2b); DD (A3)",
+  "LC",
+  "LC",
+  "LC; DD (D3)",
+  "EN",
+  "Reduction in geographic distribution",
+
+  "Maluku peat forest ecosystems",
+  "LC; DD (A3)",
+  "EN",
+  "LC",
+  "LC; DD (D3)",
+  "EN",
+  "Restricted geographic distribution",
+
+  "Papua peat forest ecosystems",
+  "LC; DD (A3)",
+  "LC",
+  "LC",
+  "LC; DD (D3)",
+  "LC",
+  "No criterion reached a threatened threshold",
+
+  "Inland Papua peat forest ecosystems",
+  "LC (A1, A2b); DD (A3)",
+  "EN (B1); LC (B2)",
+  "LC",
+  "LC (D1, D2b); DD (D3)",
+  "EN",
+  "Restricted extent of occurrence (B1)"
+)
+
+regional_results %>%
+  mutate(
+    `Overall Category` = case_when(
+      Overall_Category == "CR" ~ cell_spec(Overall_Category,
+        bold = TRUE, color = "white", background = "#cc3333"),
+      Overall_Category == "EN" ~ cell_spec(Overall_Category,
+        bold = TRUE, color = "black", background = "#ff9933"),
+      Overall_Category == "LC" ~ cell_spec(Overall_Category,
+        bold = TRUE, color = "black", background = "#66cc99")
+    )
+  ) %>%
+  select(
+    Ecosystem,
+    `Criterion A` = Criterion_A,
+    `Criterion B` = Criterion_B,
+    `Criterion C` = Criterion_C,
+    `Criterion D` = Criterion_D,
+    `Overall Category`,
+    `Primary Driver` = Primary_driver
+  ) %>%
+  kable(
+    format = "html",
+    escape = FALSE,
+    caption = "<b>Summary of IUCN Red List of Ecosystems Results for Indonesian Tropical peat forest ecosystems</b>",
+    align = c("l", "c", "c", "c", "c", "c", "l")
+  ) %>%
+  kable_styling(
+    bootstrap_options = c("striped", "hover", "condensed", "responsive"),
+    full_width = FALSE,
+    position = "left",
+    font_size = 12
+  ) %>%
+  row_spec(0, bold = TRUE, background = "#eaeaea") %>%
+  column_spec(1, width = "3cm") %>%
+  column_spec(7, width = "5cm")
+```
+
+**Current peat forest ecosystems Distributions and their initial category**
+
+![](images/clipboard-1861839380.png)
+
+***Fig.1. Spatial distribution and IUCN Red List of Ecosystems categories of assessed tropical peat forest ecosystems in Indonesia.***
+
+# Explore individual assessment
+
+:::::::: assessment-grid
+::: assessment-card
+<h3>Kalimantan</h3>
+
+[Preliminary category: EN]{.status .status-en}
+
+<p>Tropical peat forest ecosystem assessment including distribution trends, environmental degradation and biotic-process analyses.</p>
+
+<a class="btn-assessment" href="assessments/Kalimantan_v01.html" target="_blank" rel="noopener"> Open Kalimantan assessment </a>
+:::
+
+::: assessment-card
+<h3>Maluku</h3>
+
+[Preliminary category: EN]{.status .status-en}
+
+<p>Regional peat forest ecosystem assessment with spatial analyses, maps, criteria results and supporting documentation.</p>
+
+<a class="btn-assessment" href="assessments/Maluku_v01.html" target="_blank" rel="noopener"> Open Maluku assessment </a>
+:::
+
+::: assessment-card
+<h3>Papua</h3>
+
+[Preliminary category: EN]{.status .status-en}
+
+<p>peat forest ecosystems ecosystem assessment for Papua, including the full RLE workflow, distribution analyses and maps.</p>
+
+<a class="btn-assessment" href="assessments/Papua_v01.html" target="_blank" rel="noopener"> Open Papua assessment </a>
+:::
+
+::: assessment-card
+<h3>Sumatra</h3>
+
+[Preliminary category: CR]{.status .status-cr}
+
+<p>Tropical peat forest ecosystem assessment including observed and projected reduction in geographic distribution.</p>
+
+<a class="btn-assessment" href="assessments/Sumatra_v01.html" target="_blank" rel="noopener"> Open Sumatra assessment </a>
+:::
+
+::: assessment-card
+<h3>Inland Papua</h3>
+
+[Preliminary category: LC]{.status .status-lc}
+
+<p>Tropical peat forest ecosystem assessment including observed and projected reduction in geographic distribution.</p>
+
+<a class="btn-assessment" href="assessments/Inland_Papua_v01.html" target="_blank" rel="noopener"> Open Inland Papua assessment </a>
+:::
+::::::::
+
+The map shows the mapped distribution of five tropical peat forest ecosystem assessment units and their overall IUCN Red List of Ecosystems (RLE) categories. The Tropical Peat Forest Ecosystem of Sumatra was assessed as **Critically Endangered (CR)**, reflecting severe reduction in ecosystem distribution and disruption of biotic processes. The Tropical Peat Forest Ecosystems of Kalimantan and Maluku were assessed as **Endangered (EN)**, driven respectively by substantial reduction in geographic distribution and restricted geographic distribution. The Tropical Inland Peat Forest Ecosystem of Papua was also assessed as **Endangered (EN)** because of its restricted extent of occurrence, despite generally limited evidence of ecosystem-wide hydrological degradation or biotic disruption. The broader Tropical Peat Forest Ecosystem of Papua was assessed as **Least Concern (LC)**, indicating that the available evidence did not identify ecosystem-wide decline or degradation exceeding RLE thresholds. Coloured peat forest ecosystems polygons represent the spatial extent of each assessment unit, while island and place labels provide geographic context.
+
+Overall, the results suggest a broad west-to-east pattern in peat forest ecosystems condition, with the greatest assessed risk in Sumatra, substantial distributional decline in Kalimantan, geographically restricted peat forest ecosystemss in Maluku and Inland Papua, and comparatively intact but increasingly exposed peat forest ecosystemss in the wider Papua region. Across all assessment units, historical baselines and locally validated indicators of drainage, fire, peat subsidence, forest degradation, biodiversity change, and future land-use pressure remain important priorities for improving future RLE assessments.
+
+# References {#sec-references}
+
+MapBiomas Project (2025), Collection 4.0 of the Annual Land Use and Land Cover Maps of Indonesia, accessed on 01/06/2026 through the link: [Map Biomass](https://platform.indonesia.mapbiomas.org/coverage/coverage_lclu?t%5BregionKey%5D=indonesia&t%5Bids%5D%5B%5D=4-1-1&t%5BdivisionCategoryId%5D=2&tl%5Bid%5D=1&tl%5BthemeKey%5D=coverage&tl%5BsubthemeKey%5D=coverage_lclu&tl%5BpixelValues%5D%5B%5D=40&tl%5BpixelValues%5D%5B%5D=35&tl%5BpixelValues%5D%5B%5D=9&tl%5BpixelValues%5D%5B%5D=21&tl%5BpixelValues%5D%5B%5D=30&tl%5BpixelValues%5D%5B%5D=24&tl%5BpixelValues%5D%5B%5D=25&tl%5BpixelValues%5D%5B%5D=3&tl%5BpixelValues%5D%5B%5D=5&tl%5BpixelValues%5D%5B%5D=76&tl%5BpixelValues%5D%5B%5D=27&tl%5BpixelValues%5D%5B%5D=13&tl%5BpixelValues%5D%5B%5D=31&tl%5BpixelValues%5D%5B%5D=33&tl%5BlegendKey%5D=default&tl%5Byear%5D=2024).
