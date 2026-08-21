@@ -23,6 +23,13 @@ library(dplyr)
 library(knitr)
 library(kableExtra)
 
+# Legacy exploratory script. The maintained A3/C entry point is
+# R/run_full_workflow.R. Keep data outside Git and configure it explicitly.
+data_root <- Sys.getenv("PEATLAND_RLE_DATA_ROOT", unset = "")
+if (!nzchar(data_root)) {
+  stop("Set PEATLAND_RLE_DATA_ROOT before running this legacy script.")
+}
+
 # ==============================================================================
 # 1. CRITERION A
 # ==============================================================================
@@ -31,10 +38,10 @@ library(kableExtra)
 # ------------------------------------------------------------------------------
 
 # Load the Sumatra ecosystem unit
-eco_unit <- st_read("C:/iucn/OneDrive - IUCN International Union for Conservation of Nature/iucn/Global_PeatLand_RLE/Indonesia/Regional_Shp/Sumatra.shp")
+eco_unit <- st_read(file.path(data_root, "Indonesia", "Regional_Shp", "Sumatra.shp"))
 
 # Load all annual MapBiomas rasters as a multi-layer SpatRaster stack
-raster_files <- list.files("C:/iucn/OneDrive - IUCN International Union for Conservation of Nature/iucn/Global_PeatLand_RLE/Indonesia/MapBiomas_donwload", pattern = "\\.tif$", full.names = TRUE)
+raster_files <- list.files(file.path(data_root, "Indonesia", "MapBiomas_donwload"), pattern = "\\.tif$", full.names = TRUE)
 years <- 1990:2024 # Adjust based on your actual data availability
 mb_stack <- rast(raster_files)
 names(mb_stack) <- paste0("Year_", years)
@@ -284,9 +291,10 @@ print(results_B)
 
 message("Preparing map layers...")
 
-idn_bdy_sf <- st_read(
-  "C:/GIT_R/Indonesia_RLE_R/GIS_Data/geoBoundaries-IDN-ADM0-all/geoBoundaries-IDN-ADM0.shp"
-)
+idn_bdy_sf <- st_read(file.path(
+  data_root, "Indonesia", "geoBoundaries-IDN-ADM0-all",
+  "geoBoundaries-IDN-ADM0.shp"
+))
 
 peat_plot_sf <- st_transform(peat_extent_sf, 4326)
 eoo_plot_sf  <- st_transform(eoo_sf, 4326)
@@ -442,8 +450,8 @@ final_map
 # 3.0. USER SETTINGS
 # ------------------------------------------------------------------------------
 
-wtd_dir <- "C:/iucn/OneDrive - IUCN International Union for Conservation of Nature/iucn/Global_PeatLand_RLE/Indonesia/WTD1990_2015"
-era5_dir <- "C:/iucn/OneDrive - IUCN International Union for Conservation of Nature/iucn/Global_PeatLand_RLE/Indonesia/ERA5_lvl4_SM"
+wtd_dir <- file.path(data_root, "Indonesia", "WTD1990_2015")
+era5_dir <- file.path(data_root, "Indonesia", "ERA5_lvl4_SM")
 
 equal_area_crs <- "EPSG:6933"
 
@@ -804,7 +812,7 @@ plot(project(severity_sm4_C3, "EPSG:4326"), main = "ERA5 SM4 C3 Severity (%)")
 message("Loading and processing JRC TMF Transition Map...")
 
 # Load the single JRC TMF Transition raster
-tmf_transition <- rast("C:/iucn/OneDrive - IUCN International Union for Conservation of Nature/iucn/Global_PeatLand_RLE/Indonesia/ForestTrans/ForestTrans.tif")
+tmf_transition <- rast(file.path(data_root, "Indonesia", "ForestTrans", "ForestTrans.tif"))
 
 # Ensure CRS matches, then Crop and Mask to the Maluku Peatland boundary
 if (st_crs(peat_plot_sf)$wkt != crs(tmf_transition)) {
@@ -1059,6 +1067,4 @@ final_presentation_df %>%
   pack_rows("Criterion B", nrow(summary_A)+1, nrow(summary_A)+nrow(summary_B), label_row_css = "background-color: #eaebec; color: #333;") %>%
   pack_rows("Criterion C", nrow(summary_A)+nrow(summary_B)+1, nrow(summary_A)+nrow(summary_B)+nrow(summary_C), label_row_css = "background-color: #eaebec; color: #333;") %>%
   pack_rows("Criterion D", nrow(summary_A)+nrow(summary_B)+nrow(summary_C)+1, nrow(final_summary), label_row_css = "background-color: #eaebec; color: #333;")
-
-
 

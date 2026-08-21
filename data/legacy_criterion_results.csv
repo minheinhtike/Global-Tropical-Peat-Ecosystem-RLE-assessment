@@ -1,0 +1,23 @@
+ecosystem,criterion,category,status
+Sumatra,A1/A2b,CR,Existing published result retained pending canonical rerun
+Sumatra,B1/B2,LC,Existing published result retained pending canonical rerun
+Sumatra,D1/D2b,EN,Existing published result retained pending canonical rerun
+Sumatra,D3,DD,No defensible historical baseline
+Kalimantan,A1/A2b,EN,Existing published result retained pending canonical rerun
+Kalimantan,B1/B2,LC,Existing published result retained pending canonical rerun
+Kalimantan,D1/D2b,LC,Existing published result retained pending canonical rerun
+Kalimantan,D3,DD,No defensible historical baseline
+Maluku,A1/A2b,LC,Existing published result retained pending canonical rerun
+Maluku,B1,EN,Existing published result retained pending additional-condition review
+Maluku,B2,LC,Existing published result retained pending canonical rerun
+Maluku,D1/D2b,LC,Existing published result retained pending canonical rerun
+Maluku,D3,DD,No defensible historical baseline
+Papua,A1/A2b,LC,Existing published result retained pending canonical rerun
+Papua,B1/B2,LC,Existing published result retained pending canonical rerun
+Papua,D1/D2b,LC,Existing published result retained pending canonical rerun
+Papua,D3,DD,No defensible historical baseline
+Inland Papua,A1/A2b,LC,Existing published result retained pending canonical rerun
+Inland Papua,B1,EN,Existing published result retained pending additional-condition review
+Inland Papua,B2,LC,Existing published result retained pending canonical rerun
+Inland Papua,D1/D2b,LC,Existing published result retained pending canonical rerun
+Inland Papua,D3,DD,No defensible historical baseline

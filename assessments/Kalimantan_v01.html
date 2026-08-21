@@ -563,6 +563,7 @@ display: none;
 </head>
 
 <body>
+<div style="margin:1rem;padding:1rem;border:2px solid #b45309;background:#fff7ed;color:#7c2d12;font-family:sans-serif"><strong>Archived regional report.</strong> Criterion A3 and Criterion C conclusions in this page have been superseded by the revised, uncertainty-aware results on the project homepage. Use the generated summary tables for current preliminary categories.</div>
 
 
 <div class="container-fluid main-container">
@@ -616,44 +617,44 @@ library(redlistr)</code></pre>
 <pre><code>## Warning: package &#39;redlistr&#39; was built under R version 4.5.3</code></pre>
 <pre><code>## Loading required package: raster
 ## Loading required package: sp
-## 
+##
 ## Attaching package: &#39;raster&#39;
-## 
+##
 ## The following object is masked from &#39;package:dplyr&#39;:
-## 
+##
 ##     select</code></pre>
 <pre class="r"><code>library(tidyterra)</code></pre>
 <pre><code>## Warning: package &#39;tidyterra&#39; was built under R version 4.5.3</code></pre>
-<pre><code>## 
+<pre><code>##
 ## Attaching package: &#39;tidyterra&#39;
-## 
+##
 ## The following object is masked from &#39;package:raster&#39;:
-## 
+##
 ##     select
-## 
+##
 ## The following object is masked from &#39;package:stats&#39;:
-## 
+##
 ##     filter</code></pre>
 <pre class="r"><code>library(ggspatial)
 library(dplyr)
 library(knitr)</code></pre>
-<pre><code>## 
+<pre><code>##
 ## Attaching package: &#39;knitr&#39;
-## 
+##
 ## The following object is masked from &#39;package:terra&#39;:
-## 
+##
 ##     spin</code></pre>
 <pre class="r"><code>library(kableExtra)</code></pre>
 <pre><code>## Warning: package &#39;kableExtra&#39; was built under R version 4.5.3</code></pre>
-<pre><code>## 
+<pre><code>##
 ## Attaching package: &#39;kableExtra&#39;
-## 
+##
 ## The following object is masked from &#39;package:tidyterra&#39;:
-## 
+##
 ##     group_rows
-## 
+##
 ## The following object is masked from &#39;package:dplyr&#39;:
-## 
+##
 ##     group_rows</code></pre>
 </div>
 <div id="criterion-a-reduction-in-geographic-distribution" class="section level2">
@@ -723,9 +724,9 @@ soil proxies.</p>
 # ------------------------------------------------------------------------------
 
 # Load the Kalimantan ecosystem unit
-eco_unit &lt;- st_read(&quot;C:/iucn/OneDrive - IUCN International Union for Conservation of Nature/iucn/Global_PeatLand_RLE/Indonesia/Regional_Shp/Kalimantan.shp&quot;)</code></pre>
-<pre><code>## Reading layer `Kalimantan&#39; from data source 
-##   `C:\iucn\OneDrive - IUCN International Union for Conservation of Nature\iucn\Global_PeatLand_RLE\Indonesia\Regional_Shp\Kalimantan.shp&#39; 
+eco_unit &lt;- st_read(&quot;[external data root]/Indonesia/Regional_Shp/Kalimantan.shp&quot;)</code></pre>
+<pre><code>## Reading layer `Kalimantan&#39; from data source
+##   `[external data root]\Indonesia\Regional_Shp\Kalimantan.shp&#39;
 ##   using driver `ESRI Shapefile&#39;
 ## Simple feature collection with 3 features and 4 fields
 ## Geometry type: POLYGON
@@ -733,7 +734,7 @@ eco_unit &lt;- st_read(&quot;C:/iucn/OneDrive - IUCN International Union for Con
 ## Bounding box:  xmin: 108.5375 ymin: -3.75888 xmax: 118.1187 ymax: 4.455797
 ## Geodetic CRS:  WGS 84</code></pre>
 <pre class="r"><code># Load all annual MapBiomas rasters as a multi-layer SpatRaster stack
-raster_files &lt;- list.files(&quot;C:/iucn/OneDrive - IUCN International Union for Conservation of Nature/iucn/Global_PeatLand_RLE/Indonesia/MapBiomas_donwload&quot;, pattern = &quot;\\.tif$&quot;, full.names = TRUE)
+raster_files &lt;- list.files(&quot;[external data root]/Indonesia/MapBiomas_donwload&quot;, pattern = &quot;\\.tif$&quot;, full.names = TRUE)
 years &lt;- 1990:2024 # Adjust based on your actual data availability
 mb_stack &lt;- rast(raster_files)
 names(mb_stack) &lt;- paste0(&quot;Year_&quot;, years)
@@ -796,7 +797,7 @@ annual_extraction &lt;- exact_extract(peat_area_stack, eco_unit, &#39;sum&#39;)<
 <pre><code>##   |                                                                              |                                                                      |   0%  |                                                                              |=======================                                               |  33%  |                                                                              |===============================================                       |  67%  |                                                                              |======================================================================| 100%</code></pre>
 <pre class="r"><code># Wrangle data into a clean dataframe
 annual_data &lt;- annual_extraction %&gt;%
-  summarise(across(everything(), sum, na.rm = TRUE)) %&gt;% 
+  summarise(across(everything(), sum, na.rm = TRUE)) %&gt;%
   pivot_longer(cols = everything(), names_to = &quot;Year&quot;, values_to = &quot;Area_km2&quot;) %&gt;%
   mutate(Year = as.numeric(str_remove(Year, &quot;sum\\.Year_&quot;))) </code></pre>
 <pre><code>## Warning: There was 1 warning in `summarise()`.
@@ -804,10 +805,10 @@ annual_data &lt;- annual_extraction %&gt;%
 ## Caused by warning:
 ## ! The `...` argument of `across()` is deprecated as of dplyr 1.1.0.
 ## Supply arguments directly to `.fns` through an anonymous function instead.
-## 
+##
 ##   # Previously
 ##   across(a:b, mean, na.rm = TRUE)
-## 
+##
 ##   # Now
 ##   across(a:b, \(x) mean(x, na.rm = TRUE))</code></pre>
 <pre class="r"><code>print(&quot;Observed Annual Peatland Extent (1990-2024):&quot;)</code></pre>
@@ -835,9 +836,9 @@ message(&quot;Calculating Criterion A using redlistr::getDeclineStats()...&quot;
 <pre class="r"><code># Filter data to just the start (1990) and end (2024) years for Point-to-Point calculation
 p2p_data &lt;- annual_data %&gt;% filter(Year %in% c(1990, 2024))
 
-# Set the Historical 1750 Area (REQUIRED for A3). 
+# Set the Historical 1750 Area (REQUIRED for A3).
 # Note: You MUST change this &#39;50000&#39; to your actual proxy historical baseline in km2.
-area_1750 &lt;- 50000 
+area_1750 &lt;- 50000
 area_1990 &lt;- p2p_data$Area_km2[p2p_data$Year == 1990]
 area_2024 &lt;- p2p_data$Area_km2[p2p_data$Year == 2024]
 
@@ -856,7 +857,7 @@ decline_stats &lt;- getDeclineStats(
 # The function returns a dataframe. We extract the PRC value (50-year % decline)
 current_prd &lt;- decline_stats$PRD
 
-area_50_past &lt;- extrapolateEstimate(A.t1 = area_2024, year.t1 = 2024, 
+area_50_past &lt;- extrapolateEstimate(A.t1 = area_2024, year.t1 = 2024,
                                     nYears = -50, PRD = current_prd)
 
 decline_50yr &lt;- ((area_50_past$A.PRD.t3 - area_2024) / area_50_past$A.PRD.t3) * 100
@@ -905,8 +906,8 @@ print(&quot;=== IUCN RLE CRITERION A ASSESSMENT RESULTS (Kalimantan) ===&quot;)<
 ## 2 A2b (Future 50y) 2024 - 2074                  63.71            EN
 ## 3  A3 (Since 1750) 1750 - 2024                     NA            DD</code></pre>
 <pre class="r"><code># Optional: Quick Visual Check of the Trend
-plot(annual_data$Year, annual_data$Area_km2, 
-     type = &quot;b&quot;, pch = 19, col = &quot;blue&quot;, 
+plot(annual_data$Year, annual_data$Area_km2,
+     type = &quot;b&quot;, pch = 19, col = &quot;blue&quot;,
      main = &quot;Tropical Peat Ecosystem of Kalimantan Extent (1990-2024)&quot;,
      xlab = &quot;Year&quot;, ylab = &quot;Area (km2)&quot;)</code></pre>
 <p><img role="img" aria-label src="data:image/png;base64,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" alt width="672" /></p>
@@ -1068,10 +1069,10 @@ print(&quot;=== IUCN RLE CRITERION B RESULTS ===&quot;)</code></pre>
 message(&quot;Preparing map layers...&quot;)</code></pre>
 <pre><code>## Preparing map layers...</code></pre>
 <pre class="r"><code>idn_bdy_sf &lt;- st_read(
-  &quot;C:/GIT_R/Indonesia_RLE_R/GIS_Data/geoBoundaries-IDN-ADM0-all/geoBoundaries-IDN-ADM0.shp&quot;
+  &quot;[external data root]/Indonesia/geoBoundaries-IDN-ADM0-all/geoBoundaries-IDN-ADM0.shp&quot;
 )</code></pre>
-<pre><code>## Reading layer `geoBoundaries-IDN-ADM0&#39; from data source 
-##   `C:\GIT_R\Indonesia_RLE_R\GIS_Data\geoBoundaries-IDN-ADM0-all\geoBoundaries-IDN-ADM0.shp&#39; 
+<pre><code>## Reading layer `geoBoundaries-IDN-ADM0&#39; from data source
+##   `[external data root]\Indonesia\geoBoundaries-IDN-ADM0-all\geoBoundaries-IDN-ADM0.shp&#39;
 ##   using driver `ESRI Shapefile&#39;
 ## Simple feature collection with 1 feature and 5 fields
 ## Geometry type: MULTIPOLYGON
@@ -1120,7 +1121,7 @@ main_map &lt;- ggplot() +
     linetype = &quot;dashed&quot;,
     linewidth = 0.8
   ) +
-  
+
   labs(
     title = &quot;Criterion B: Spatial Distribution of Kalimantan Peatlands&quot;,
     subtitle = paste0(
@@ -1130,7 +1131,7 @@ main_map &lt;- ggplot() +
     x = &quot;Longitude&quot;,
     y = &quot;Latitude&quot;
   ) +
-  
+
   scale_fill_manual(
     name = &quot;RLE Features&quot;,
     values = c(
@@ -1139,7 +1140,7 @@ main_map &lt;- ggplot() +
       &quot;Peatland Extent&quot; = &quot;#E69F00&quot;
     )
   ) +
-  
+
   scale_color_manual(
     name = &quot;RLE Features&quot;,
     values = c(
@@ -1148,13 +1149,13 @@ main_map &lt;- ggplot() +
       &quot;Peatland Extent&quot; = &quot;#E69F00&quot;
     )
   ) +
-  
+
   coord_sf(
     xlim = c(eoo_bbox[&quot;xmin&quot;], eoo_bbox[&quot;xmax&quot;]),
     ylim = c(eoo_bbox[&quot;ymin&quot;], eoo_bbox[&quot;ymax&quot;]),
     expand = TRUE
   ) +
-  
+
   annotation_scale(
     location = &quot;bl&quot;,
     width_hint = 0.35,
@@ -1162,7 +1163,7 @@ main_map &lt;- ggplot() +
     height = unit(0.1, &quot;cm&quot;),
     tick_height = 0.2
   ) +
-  
+
   annotation_north_arrow(
     location = &quot;tr&quot;,
     which_north = &quot;true&quot;,
@@ -1170,7 +1171,7 @@ main_map &lt;- ggplot() +
     pad_y = unit(0.1, &quot;in&quot;),
     style = north_arrow_fancy_orienteering
   ) +
-  
+
   theme_minimal() +
   theme(
     panel.border = element_rect(color = &quot;black&quot;, fill = NA, linewidth = 1),
@@ -1284,8 +1285,8 @@ specialized peat-forming hydrophytic flora.</p></li>
 # 0. USER SETTINGS
 # ------------------------------------------------------------------------------
 
-wtd_dir &lt;- &quot;C:/iucn/OneDrive - IUCN International Union for Conservation of Nature/iucn/Global_PeatLand_RLE/Indonesia/WTD1990_2015&quot;
-era5_dir &lt;- &quot;C:/iucn/OneDrive - IUCN International Union for Conservation of Nature/iucn/Global_PeatLand_RLE/Indonesia/ERA5_lvl4_SM&quot;
+wtd_dir &lt;- &quot;[external data root]/Indonesia/WTD1990_2015&quot;
+era5_dir &lt;- &quot;[external data root]/Indonesia/ERA5_lvl4_SM&quot;
 
 equal_area_crs &lt;- &quot;EPSG:6933&quot;
 
@@ -1313,74 +1314,74 @@ future_window &lt;- 50
 # ------------------------------------------------------------------------------
 
 load_time_stack &lt;- function(folder, prefix) {
-  
+
   files &lt;- list.files(folder, pattern = &quot;\\.tif$&quot;, full.names = TRUE)
-  
+
   if (length(files) == 0) {
     stop(paste0(&quot;No tif files found in: &quot;, folder))
   }
-  
+
   years &lt;- as.numeric(str_extract(basename(files), &quot;\\d{4}&quot;))
-  
+
   if (any(is.na(years))) {
     stop(paste0(&quot;Could not extract 4-digit years from &quot;, prefix, &quot; filenames.&quot;))
   }
-  
+
   ord &lt;- order(years)
   files &lt;- files[ord]
   years &lt;- years[ord]
-  
+
   r &lt;- rast(files)
   names(r) &lt;- paste0(prefix, &quot;_&quot;, years)
-  
+
   return(list(raster = r, years = years))
 }
 
 make_trend_prediction &lt;- function(r_stack, years, target_year) {
-  
+
   x_mean &lt;- mean(years)
   x_dev  &lt;- years - x_mean
   SSx    &lt;- sum(x_dev^2)
-  
+
   y_mean &lt;- mean(r_stack, na.rm = TRUE)
   slope  &lt;- sum(r_stack * x_dev, na.rm = TRUE) / SSx
   int    &lt;- y_mean - slope * x_mean
-  
+
   pred &lt;- int + slope * target_year
-  
+
   return(pred)
 }
 
 calc_relative_severity &lt;- function(reference, observed, collapse, direction = &quot;decrease&quot;) {
-  
+
   if (direction == &quot;decrease&quot;) {
     severity &lt;- ((reference - observed) / (reference - collapse)) * 100
   } else {
     severity &lt;- ((observed - reference) / (collapse - reference)) * 100
   }
-  
+
   severity &lt;- clamp(severity, lower = 0, upper = 100, values = TRUE)
   return(severity)
 }
 
 calc_extent_percent &lt;- function(severity_raster, severity_threshold) {
-  
+
   degraded &lt;- severity_raster &gt;= severity_threshold
-  
+
   degraded_area &lt;- cellSize(severity_raster, unit = &quot;km&quot;) * degraded
   total_area    &lt;- cellSize(severity_raster, unit = &quot;km&quot;) * !is.na(severity_raster)
-  
+
   degraded_km2 &lt;- global(degraded_area, &quot;sum&quot;, na.rm = TRUE)[1, 1]
   total_km2    &lt;- global(total_area, &quot;sum&quot;, na.rm = TRUE)[1, 1]
-  
+
   return((degraded_km2 / total_km2) * 100)
 }
 
 assess_C &lt;- function(severity_raster, criterion_name, indicator_name, thresholds) {
-  
+
   mean_severity &lt;- global(severity_raster, &quot;mean&quot;, na.rm = TRUE)[1, 1]
   max_severity  &lt;- global(severity_raster, &quot;max&quot;, na.rm = TRUE)[1, 1]
-  
+
   detail &lt;- thresholds %&gt;%
     rowwise() %&gt;%
     mutate(
@@ -1390,12 +1391,12 @@ assess_C &lt;- function(severity_raster, criterion_name, indicator_name, thresho
       Meets = Extent_percent &gt;= Extent_threshold
     ) %&gt;%
     ungroup()
-  
+
   category &lt;- &quot;LC&quot;
   if (detail$Meets[detail$Category == &quot;VU&quot;]) category &lt;- &quot;VU&quot;
   if (detail$Meets[detail$Category == &quot;EN&quot;]) category &lt;- &quot;EN&quot;
   if (detail$Meets[detail$Category == &quot;CR&quot;]) category &lt;- &quot;CR&quot;
-  
+
   summary &lt;- data.frame(
     Indicator = indicator_name,
     Criterion = criterion_name,
@@ -1406,7 +1407,7 @@ assess_C &lt;- function(severity_raster, criterion_name, indicator_name, thresho
     VU_Extent_percent = round(detail$Extent_percent[detail$Category == &quot;VU&quot;], 2),
     Category = category
   )
-  
+
   return(list(summary = summary, detail = detail))
 }
 
@@ -1590,25 +1591,25 @@ print(&quot;=== IUCN RLE CRITERION C SUMMARY ===&quot;)</code></pre>
 <pre class="r"><code>print(details_C)</code></pre>
 <pre><code>## # A tibble: 18 × 7
 ##    Category Severity_threshold Extent_threshold Indicator              Criterion
-##    &lt;chr&gt;                 &lt;dbl&gt;            &lt;dbl&gt; &lt;chr&gt;                  &lt;chr&gt;    
-##  1 CR                       80               80 WTD                    C1       
-##  2 EN                       50               50 WTD                    C1       
-##  3 VU                       30               30 WTD                    C1       
-##  4 CR                       80               80 WTD                    C2       
-##  5 EN                       50               50 WTD                    C2       
-##  6 VU                       30               30 WTD                    C2       
-##  7 CR                       90               90 WTD                    C3       
-##  8 EN                       70               70 WTD                    C3       
-##  9 VU                       50               50 WTD                    C3       
-## 10 CR                       80               80 ERA5 Soil Moisture La… C1       
-## 11 EN                       50               50 ERA5 Soil Moisture La… C1       
-## 12 VU                       30               30 ERA5 Soil Moisture La… C1       
-## 13 CR                       80               80 ERA5 Soil Moisture La… C2       
-## 14 EN                       50               50 ERA5 Soil Moisture La… C2       
-## 15 VU                       30               30 ERA5 Soil Moisture La… C2       
-## 16 CR                       90               90 ERA5 Soil Moisture La… C3       
-## 17 EN                       70               70 ERA5 Soil Moisture La… C3       
-## 18 VU                       50               50 ERA5 Soil Moisture La… C3       
+##    &lt;chr&gt;                 &lt;dbl&gt;            &lt;dbl&gt; &lt;chr&gt;                  &lt;chr&gt;
+##  1 CR                       80               80 WTD                    C1
+##  2 EN                       50               50 WTD                    C1
+##  3 VU                       30               30 WTD                    C1
+##  4 CR                       80               80 WTD                    C2
+##  5 EN                       50               50 WTD                    C2
+##  6 VU                       30               30 WTD                    C2
+##  7 CR                       90               90 WTD                    C3
+##  8 EN                       70               70 WTD                    C3
+##  9 VU                       50               50 WTD                    C3
+## 10 CR                       80               80 ERA5 Soil Moisture La… C1
+## 11 EN                       50               50 ERA5 Soil Moisture La… C1
+## 12 VU                       30               30 ERA5 Soil Moisture La… C1
+## 13 CR                       80               80 ERA5 Soil Moisture La… C2
+## 14 EN                       50               50 ERA5 Soil Moisture La… C2
+## 15 VU                       30               30 ERA5 Soil Moisture La… C2
+## 16 CR                       90               90 ERA5 Soil Moisture La… C3
+## 17 EN                       70               70 ERA5 Soil Moisture La… C3
+## 18 VU                       50               50 ERA5 Soil Moisture La… C3
 ## # ℹ 2 more variables: Extent_percent &lt;dbl&gt;, Meets &lt;lgl&gt;</code></pre>
 <pre class="r"><code>message(paste0(&quot;Final combined Criterion C category: &quot;, final_C_category))</code></pre>
 <pre><code>## Final combined Criterion C category: LC</code></pre>
@@ -1722,7 +1723,7 @@ requirements for sub-criteria D1 and D2b.</p>
 message(&quot;Loading and processing JRC TMF Transition Map...&quot;)</code></pre>
 <pre><code>## Loading and processing JRC TMF Transition Map...</code></pre>
 <pre class="r"><code># Load the single JRC TMF Transition raster
-tmf_transition &lt;- rast(&quot;C:/iucn/OneDrive - IUCN International Union for Conservation of Nature/iucn/Global_PeatLand_RLE/Indonesia/ForestTrans/ForestTrans.tif&quot;)
+tmf_transition &lt;- rast(&quot;[external data root]/Indonesia/ForestTrans/ForestTrans.tif&quot;)
 
 # Ensure CRS matches, then Crop and Mask to the Kalimantan Peatland boundary
 if (st_crs(peat_plot_sf)$wkt != crs(tmf_transition)) {
@@ -1767,9 +1768,9 @@ get_area &lt;- function(classes) {
 # Total current extent of the ecosystem (excluding NAs/Ocean)
 current_total_area &lt;- sum(class_areas$Area_km2, na.rm = TRUE)
 
-# Historical Area (1750) 
+# Historical Area (1750)
 # MUST REPLACE with your actual proxy estimate for Kalimantan (e.g., 50000 km2)
-historical_total_area &lt;- 50000 
+historical_total_area &lt;- 50000
 
 # Group areas by Severity Tiers based on RLE assumptions
 # &gt;= 80% Severity: Deforested and permanently converted classes
@@ -1788,7 +1789,7 @@ area_sev_30_plus &lt;- area_sev_50_plus
 message(&quot;Calculating RLE Extent percentages across timeframes...&quot;)</code></pre>
 <pre><code>## Calculating RLE Extent percentages across timeframes...</code></pre>
 <pre class="r"><code># The JRC map tracks changes from 1990 to roughly 2024 (34 years of observation)
-observed_years &lt;- 34 
+observed_years &lt;- 34
 
 # D1 &amp; D2: Extrapolate the 34-year observed area to a 50-year timeframe
 # Assumption: The annualized area of transition remains constant.
@@ -1870,9 +1871,9 @@ rs_map &lt;- classify(tmf_peat, rs_matrix, right = NA)</code></pre>
 <pre class="r"><code># Convert to factor for clean categorical mapping in ggplot
 rs_map &lt;- as.factor(rs_map)</code></pre>
 <pre><code>## |---------|---------|---------|---------|=========================================                                          </code></pre>
-<pre class="r"><code>levels(rs_map) &lt;- data.frame(ID = c(0, 50, 100), 
-                             Severity = c(&quot;0% (Pristine Forest)&quot;, 
-                                          &quot;&gt;= 50% (Degraded/Regrowth)&quot;, 
+<pre class="r"><code>levels(rs_map) &lt;- data.frame(ID = c(0, 50, 100),
+                             Severity = c(&quot;0% (Pristine Forest)&quot;,
+                                          &quot;&gt;= 50% (Degraded/Regrowth)&quot;,
                                           &quot;&gt;= 80% (Deforested/Converted)&quot;))
 
 # Plot
@@ -1881,8 +1882,8 @@ ggplot() +
   geom_sf(data = eco_unit, fill = NA, color = &quot;grey&quot;, linewidth = 0.1) +
   scale_fill_manual(
     name = &quot;Biotic Disruption Severity&quot;,
-    values = c(&quot;0% (Pristine Forest)&quot; = &quot;#2ca25f&quot;, 
-               &quot;&gt;= 50% (Degraded/Regrowth)&quot; = &quot;#fec44f&quot;, 
+    values = c(&quot;0% (Pristine Forest)&quot; = &quot;#2ca25f&quot;,
+               &quot;&gt;= 50% (Degraded/Regrowth)&quot; = &quot;#fec44f&quot;,
                &quot;&gt;= 80% (Deforested/Converted)&quot; = &quot;#de2d26&quot;),
     na.translate = FALSE
   ) +
@@ -1990,12 +1991,12 @@ cat_color &lt;- switch(overall_category,
 
 # Render the formatted table using kableExtra
 final_presentation_df %&gt;%
-  select(`Assessment Criterion` = Criterion_Group, 
-         `Indicator / Sub-Criterion` = Sub_Criterion, 
+  select(`Assessment Criterion` = Criterion_Group,
+         `Indicator / Sub-Criterion` = Sub_Criterion,
          `Risk Category` = Category) %&gt;%
-  kable(&quot;html&quot;, escape = FALSE, align = &quot;llc&quot;, 
+  kable(&quot;html&quot;, escape = FALSE, align = &quot;llc&quot;,
         caption = &quot;&lt;b style=&#39;color:black; font-size:18px;&#39;&gt;Final IUCN Red List of Ecosystems Assessment: Kalimantan Peatlands&lt;/b&gt;&quot;) %&gt;%
-  kable_styling(bootstrap_options = c(&quot;striped&quot;, &quot;hover&quot;, &quot;condensed&quot;, &quot;responsive&quot;), 
+  kable_styling(bootstrap_options = c(&quot;striped&quot;, &quot;hover&quot;, &quot;condensed&quot;, &quot;responsive&quot;),
                 full_width = FALSE, position = &quot;left&quot;, font_size = 14) %&gt;%
   # Make the Overall Result row bold with the official IUCN color background
   row_spec(nrow(final_presentation_df), bold = TRUE, color = ifelse(overall_category %in% c(&quot;CR&quot;, &quot;CO&quot;), &quot;white&quot;, &quot;black&quot;), background = cat_color) %&gt;%

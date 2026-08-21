@@ -2,3 +2,17 @@
 .Rhistory
 .RData
 .Ruserdata
+config/local_config.R
+data/raw/
+data/cache/
+outputs/tmp/
+*_cache/
+*_files/
+.DS_Store
+
+# Large/private spatial inputs belong in the configured external data root.
+*.aux.xml
+*.ovr
+*.nc
+*.grib
+*.grib2
