@@ -2,13 +2,25 @@
 .Rhistory
 .RData
 .Ruserdata
+.Renviron
+.env
+.env.*
+!.env.example
 config/local_config.R
 data/raw/
+data/external/
+data/interim/
+data/processed/
 data/cache/
 outputs/tmp/
 *_cache/
 *_files/
 .DS_Store
+*.log
+*.tmp
+*.temp
+*conflicted copy*
+*Conflict Copy*
 
 # Large/private spatial inputs belong in the configured external data root.
 *.aux.xml
@@ -16,3 +28,22 @@ outputs/tmp/
 *.nc
 *.grib
 *.grib2
+*.tif
+*.tiff
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.sbn
+*.sbx
+*.rds
+*.rda
+*.RData
+*.sqlite
+*.zip
+
+# Explicitly reviewed, synthetic public fixtures.
+!data/example/*.tif
+!data/example/*.gpkg

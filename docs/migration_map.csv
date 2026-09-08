@@ -1,0 +1,15 @@
+old_path,source,new_path,action,status,reason
+R/01_download_global_peatland_map.R,public clone,workflows/download_data/01_prepare_global_peatland_map.R,move,current,Input preparation is not a reusable function module
+R/download_data.R,public clone,workflows/download_data/prepare_example_data.R,move,current,Synthetic data preparation workflow
+R/make_example_data.R,public clone,workflows/validation/make_example_data.R,move,current,Synthetic fixture generator
+R/run_example.R,public clone,analysis/00_setup/01_run_example.R,move,current,Executable smoke-test entry point
+R/run_full_workflow.R,public clone,analysis/00_setup/02_run_full_workflow.R,move,current,Executable orchestration entry point
+data/manifest.csv,public clone,data/metadata/data_manifest.csv,move_and_expand,current,Use required governance schema
+R_script/*_v01.Rmd,original archive,not_migrated,exclude,review_required,Absolute paths duplicated logic and unresolved scientific assumptions
+Global Peatland RLE Assessment - Indonesia Case/run_assessments.R,original archive,not_migrated,exclude,review_required,Competing workflow and conflicting outputs
+Global Peatland RLE Assessment - Indonesia Case/*.Rmd,original archive,not_migrated,exclude,review_required,Alternative site content not identical to current public pages
+Indonesia/**,original archive,external_data_root,exclude,review_required,Large data and unknown or source-specific redistribution rights
+GPM2022_GMC/**,original archive,external_data_root,exclude,public_too_large,Use manual acquisition metadata and checksum
+Literature Tropical Peatlands/**,original archive,not_migrated,exclude,third_party,Copyrighted literature PDFs
+Report/**,original archive,not_migrated,exclude,review_required,Unpublished or branded material
+SouthEastAsia-Regional Workshop/**,original archive,not_migrated,exclude,restricted_pending_review,Workshop and partner material

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this repository and the assessment sources documented in its data manifest."
+title: "Global Tropical Peat Ecosystem Red List of Ecosystems Assessment"
+type: software
+authors:
+  - name: "Global Tropical Peat Ecosystem RLE assessment contributors"
+repository-code: "https://github.com/minheinhtike/Global-Tropical-Peat-Ecosystem-RLE-assessment"
+abstract: >-
+  Reproducible code, documentation, and preliminary outputs supporting an IUCN
+  Red List of Ecosystems assessment of tropical peat ecosystems.
+keywords:
+  - peatland
+  - Red List of Ecosystems
+  - spatial ecology
+  - reproducible research
+# Author order, ORCIDs, release version, DOI, and publication status require confirmation.
