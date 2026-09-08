@@ -1,0 +1,8 @@
+dataset,source,licence,redistribution_permitted,derived_subset_permitted,attribution_required,decision
+Global Peatland Map 2.0,Greifswald Mire Centre local licence and official resource page,CC BY-NC-SA 4.0,yes_noncommercial_sharealike,yes_subject_to_same_terms,yes,do_not_bundle_synthetic_equivalent_is_sufficient
+Indonesian ecosystem-unit boundaries,Original workspace Regional_Shp,unknown,unknown,unknown,unknown,do_not_copy_or_commit
+MapBiomas Indonesia annual land cover,Local exported rasters and Indonesia platform,Indonesia-specific terms/version not confirmed,unknown,unknown,likely,do_not_copy_or_commit
+Derived 2024 peat extent,Project-derived from MapBiomas plus unknown boundary layer,source_terms_and_boundary_rights_unresolved,unknown,unknown,yes,do_not_copy_or_commit
+Annual WTD exports,Original workspace WTD1990_2015,unknown,unknown,unknown,unknown,local_authorized_use_only
+ERA5-Land layer 4,ECMWF Copernicus Climate Data Store,CC-BY shown in catalogue,yes_in_general,yes_with_attribution,yes,do_not_bundle_local_annual_export_history_unverified
+JRC Tropical Moist Forest transition,European Commission JRC Forest Observations,free_without_use_restriction_per_provider,yes_in_general,yes_with_attribution,yes_source_EC_JRC,do_not_bundle_local_product_version_and_processing_unverified

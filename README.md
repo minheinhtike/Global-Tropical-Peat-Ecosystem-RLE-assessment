@@ -43,6 +43,18 @@ Alternatively, copy `config/config.example.R` to ignored `config/local_config.R`
 
 ## Run the workflow
 
+### Quick demonstration
+
+Run the complete lightweight A–D teaching workflow with bundled fictional CC0 data:
+
+```sh
+Rscript demo/run_demo.R
+```
+
+It requires no OneDrive access, credentials, or network connection and produces maps, tables, synthesis, checksums, logs, and an HTML report. See the [demonstration guide](demo/README.md). Its outputs are illustrative and are not formal IUCN RLE results.
+
+### Maintained assessment workflow
+
 Data-free smoke test:
 
 ```sh
