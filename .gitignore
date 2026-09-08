@@ -13,6 +13,9 @@ data/interim/
 data/processed/
 data/cache/
 outputs/tmp/
+demo/outputs/*
+!demo/outputs/README.md
+demo/config/*.local.yml
 *_cache/
 *_files/
 .DS_Store
@@ -47,3 +50,5 @@ outputs/tmp/
 # Explicitly reviewed, synthetic public fixtures.
 !data/example/*.tif
 !data/example/*.gpkg
+!demo/data/input/*.tif
+!demo/data/input/*.gpkg

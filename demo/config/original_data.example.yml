@@ -1,0 +1,34 @@
+profile: original_data
+ecosystem:
+  id: idn_papua_inland_peat_demo_crop
+  name: Inland Papua peat demonstration crop
+paths:
+  output_dir: demo/outputs/original_data
+subset_bbox_lonlat: [138.20, 138.35, -3.20, -3.05]
+files:
+  potential_extent: GPM2022_GMC/GLOpeat_GPA22WGS_2cl_1x1km/peatGPA22WGS_2cl.tif
+  environmental_reference: WTD_Indonesia_1990_0.tif
+  environmental_current: WTD_Indonesia_2015.tif
+  biotic_transition: ForestTrans.tif
+years:
+  initial: 1990
+  current: 2024
+spatial:
+  equal_area_crs: EPSG:6933
+  aoo_grid_size_m: 10000
+classes:
+  peat: 76
+  potential: [1, 2]
+criterion_c:
+  units: unknown_native_wtd_units
+  direction: increase
+  collapse: null
+  affected_threshold_pct: 30
+  parameter_status: unvalidated
+criterion_d:
+  native_classes: [10, 11, 12]
+  degraded_classes: [20, 30, 50]
+  converted_classes: [41, 42, 43]
+  class_status: legacy_mapping_requires_version_review
+report:
+  render: true

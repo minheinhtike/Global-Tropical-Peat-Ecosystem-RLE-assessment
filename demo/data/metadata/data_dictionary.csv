@@ -1,0 +1,10 @@
+dataset_id,field_or_band,type,units_or_codes,description
+demo_boundary,ecosystem_id,text,identifier,Stable fictional ecosystem identifier
+demo_boundary,ecosystem_name,text,display name,Fictional display name
+demo_boundary,data_status,text,synthetic_cc0,Publication and interpretation status
+demo_potential_extent,potential_extent,integer,1 presence and NA absence,Potential extent sensitivity envelope
+demo_extent_1990,extent_1990,integer,1 presence and NA absence,Initial illustrative mapped extent
+demo_extent_2024,extent_2024,integer,1 presence and NA absence,Current illustrative mapped extent
+demo_environment_reference,soil_moisture_reference_m3_m3,numeric,m3 m-3,Simulated reference volumetric soil moisture
+demo_environment_current,soil_moisture_current_m3_m3,numeric,m3 m-3,Simulated current volumetric soil moisture with missing cells
+demo_biotic_transition,biotic_transition_class,integer,10 native; 20 degraded; 30 regrowth; 41 plantation conversion; 42 water conversion; 43 other conversion,Fictional transition state

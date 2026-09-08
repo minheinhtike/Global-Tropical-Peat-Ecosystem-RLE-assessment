@@ -1,0 +1,35 @@
+profile: bundled
+ecosystem:
+  id: demo_delta_peat_mosaic
+  name: Fictional Delta Peat Mosaic
+paths:
+  input_dir: demo/data/input
+  output_dir: demo/outputs/bundled
+files:
+  boundary: assessment_boundary.gpkg
+  initial_extent: extent_1990.tif
+  current_extent: extent_2024.tif
+  potential_extent: potential_extent.tif
+  environmental_reference: environmental_reference.tif
+  environmental_current: environmental_current.tif
+  biotic_transition: biotic_transition.tif
+years:
+  initial: 1990
+  current: 2024
+spatial:
+  equal_area_crs: EPSG:6933
+  resolution_m: 1000
+  aoo_grid_size_m: 10000
+criterion_c:
+  units: m3 m-3
+  direction: decrease
+  collapse: 0.15
+  affected_threshold_pct: 30
+  parameter_status: simulated
+criterion_d:
+  native_classes: [10]
+  degraded_classes: [20, 30]
+  converted_classes: [41, 42, 43]
+  class_status: illustrative_lookup_based_on_jrc_structure
+report:
+  render: true

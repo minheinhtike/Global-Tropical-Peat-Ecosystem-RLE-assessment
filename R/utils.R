@@ -43,11 +43,7 @@ ensure_dir <- function(path) {
 }
 
 assign_category_A3 <- function(decline_pct) {
-  if (length(decline_pct) != 1L || is.na(decline_pct) || !is.finite(decline_pct)) return("DD")
-  if (decline_pct >= 90) return("CR")
-  if (decline_pct >= 70) return("EN")
-  if (decline_pct >= 50) return("VU")
-  "LC"
+  assign_category_a3(decline_pct)
 }
 
 extract_year <- function(path) {

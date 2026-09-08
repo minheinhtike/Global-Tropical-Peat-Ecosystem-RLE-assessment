@@ -1,0 +1,8 @@
+dataset_id,filename,role,data_type,crs,resolution,temporal_label,licence,redistribution,generated_by,notes
+demo_boundary,assessment_boundary.gpkg,assessment boundary,GeoPackage vector,EPSG:6933,not applicable,fictional,CC0-1.0,yes,workflows/validation/make_demo_data.R,Contains stable ID name and synthetic status only
+demo_potential_extent,potential_extent.tif,potential extent sensitivity envelope,compressed GeoTIFF,EPSG:6933,1000 m,undated fictional potential,CC0-1.0,yes,workflows/validation/make_demo_data.R,Not a circa-1750 baseline
+demo_extent_1990,extent_1990.tif,initial distribution state,compressed GeoTIFF,EPSG:6933,1000 m,1990 illustrative,CC0-1.0,yes,workflows/validation/make_demo_data.R,Binary presence with NA outside
+demo_extent_2024,extent_2024.tif,current distribution state,compressed GeoTIFF,EPSG:6933,1000 m,2024 illustrative,CC0-1.0,yes,workflows/validation/make_demo_data.R,Fragmented binary presence with disconnected patches
+demo_environment_reference,environmental_reference.tif,reference environmental condition,compressed GeoTIFF,EPSG:6933,1000 m,reference illustrative,CC0-1.0,yes,workflows/validation/make_demo_data.R,Simulated volumetric soil moisture in m3 m-3
+demo_environment_current,environmental_current.tif,current environmental condition,compressed GeoTIFF,EPSG:6933,1000 m,current illustrative,CC0-1.0,yes,workflows/validation/make_demo_data.R,Includes deterministic missing-data block
+demo_biotic_transition,biotic_transition.tif,biotic transition classes,compressed GeoTIFF,EPSG:6933,1000 m,1990-2024 illustrative,CC0-1.0,yes,workflows/validation/make_demo_data.R,Class structure resembles JRC concepts but values are fictional

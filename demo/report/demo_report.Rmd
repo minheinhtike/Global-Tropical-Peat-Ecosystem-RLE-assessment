@@ -1,0 +1,104 @@
+---
+title: "Technical demonstration of the Global Tropical Peat Ecosystem RLE workflow"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    self_contained: true
+params:
+  output_dir: "demo/outputs/bundled"
+  profile_note: ""
+---
+
+> **This is a technical demonstration of the Global Tropical Peat Ecosystem RLE workflow. Its outputs are illustrative or preliminary and do not constitute a formally reviewed IUCN Red List of Ecosystems assessment.**
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+results <- read.csv(file.path(params$output_dir, "criterion_results.csv"), check.names = FALSE)
+final <- read.csv(file.path(params$output_dir, "final_assessment.csv"), check.names = FALSE)
+inputs <- read.csv(file.path(params$output_dir, "input_summary.csv"), check.names = FALSE)
+```
+
+# Purpose and selected area
+
+This report shows the software path from validated spatial inputs through Criteria A–D, synthesis, maps, checksums, and session metadata. `r params$profile_note`
+
+# Data sources and licences
+
+The bundled profile uses only deterministic fictional data released under CC0-1.0. The authorized profile reads a small local crop from `PEATLAND_RLE_DATA_ROOT`; it does not copy those inputs into Git. See `demo/data/metadata/rights_screening.csv` for the rights gate.
+
+# Workflow
+
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<div style="padding:10px;background:#eef6f0;border:1px solid #4a8c62">Validate inputs</div>
+<div style="padding:10px;background:#eef6f0;border:1px solid #4a8c62">Prepare extent</div>
+<div style="padding:10px;background:#eef6f0;border:1px solid #4a8c62">Criteria A–D</div>
+<div style="padding:10px;background:#eef6f0;border:1px solid #4a8c62">Synthesis</div>
+<div style="padding:10px;background:#eef6f0;border:1px solid #4a8c62">Report and checksums</div>
+</div>
+
+# Input-data summary
+
+```{r input-table}
+knitr::kable(inputs, digits = 3)
+```
+
+```{r demonstration-map, out.width='95%'}
+knitr::include_graphics(file.path(params$output_dir, "demonstration_map.png"))
+```
+
+# Criterion A demonstration
+
+```{r criterion-a}
+knitr::kable(results[results$criterion == "A", ], digits = 2)
+```
+
+A2 is not projected without a defensible future scenario. A3 threshold sensitivity is kept separate from formal A3, which remains DD.
+
+# Criterion B demonstration
+
+```{r criterion-b}
+knitr::kable(results[results$criterion == "B", ], digits = 2)
+```
+
+The EOO and occupied-cell screens do not establish the required additional condition.
+
+# Criterion C demonstration
+
+```{r criterion-c}
+knitr::kable(results[results$criterion == "C", ], digits = 2)
+```
+
+The bundled reference, observed condition, and collapse parameter are simulated. They demonstrate calculation mechanics, not a defensible tropical-peat collapse model.
+
+# Criterion D demonstration
+
+```{r criterion-d}
+knitr::kable(results[results$criterion == "D", ], digits = 2)
+```
+
+Classes distinguish native, degraded/regrowth, and converted states. Demonstration weights require ecosystem-specific review before formal use.
+
+# Final synthesis
+
+```{r final-table}
+knitr::kable(final)
+```
+
+```{r summary-figure, out.width='95%'}
+knitr::include_graphics(file.path(params$output_dir, "summary_figure.png"))
+```
+
+# Limitations and differences from a formal assessment
+
+The bundled ecosystem is fictional, the A1 period is shorter than a complete 50-year assessment, A2 has no future scenario, A3 has no observed historical baseline, Criterion B additional conditions are absent, and Criteria C/D use simulated or provisional states and weights. The optional local crop is not the complete Inland Papua ecosystem and must not be reported as such.
+
+# Reproduction
+
+From the repository root run `Rscript demo/run_demo.R`. Generated files are under `demo/outputs/`; remove them with `Rscript demo/clean_demo.R`.
+
+# Session information
+
+```{r session-info, results='asis'}
+cat("<pre>", paste(readLines(file.path(params$output_dir, "session_info.txt")), collapse = "\n"), "</pre>")
+```

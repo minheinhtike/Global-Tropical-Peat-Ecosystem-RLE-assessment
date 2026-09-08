@@ -4,6 +4,8 @@ suppressPackageStartupMessages({
 })
 
 source(file.path("R", "utils.R"))
+source(file.path("R", "rle_categories.R"))
+source(file.path("R", "rle_workflow.R"))
 
 run_criterion_A3 <- function(
     data_root = resolve_data_root(),
@@ -60,14 +62,14 @@ run_criterion_A3 <- function(
     for (i in seq_len(nrow(scenarios))) {
       historical_area <- calculate_area(ecosystem, scenarios$classes[[i]])
       comparable <- is.finite(historical_area) && historical_area > 0 && current_area <= historical_area
-      decline <- if (comparable) 100 * (historical_area - current_area) / historical_area else NA_real_
+      decline <- if (comparable) calculate_percentage_decline(historical_area, current_area) else NA_real_
       result_list[[k]] <- data.frame(
         ecosystem = ecosystem,
         scenario = scenarios$scenario[[i]],
         historical_proxy_km2 = historical_area,
         current_km2 = current_area,
         decline_pct = decline,
-        proxy_threshold_category = assign_category_A3(decline),
+        proxy_threshold_category = assign_category_a3(decline),
         formal_A3_category = "DD",
         comparable = comparable,
         stringsAsFactors = FALSE

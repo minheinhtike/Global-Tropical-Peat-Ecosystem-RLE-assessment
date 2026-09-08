@@ -1,0 +1,8 @@
+artifact,source,transformation,spatial_relationship,rights_status
+assessment_boundary.gpkg,mathematical rectangle,80 by 60 km EPSG:6933 boundary,contains all fictional inputs,CC0-1.0
+potential_extent.tif,deterministic ellipse rules,fictional potential envelope plus isolated patch,broader than initial/current,CC0-1.0
+extent_1990.tif,deterministic ellipse rules,fictional initial extent,inside potential envelope,CC0-1.0
+extent_2024.tif,extent_1990 plus deterministic removal/addition rules,conversion canal holes fragmentation and disconnected patches,partly inside initial plus small outlying patches,CC0-1.0
+environmental_reference.tif,deterministic continuous equation,fictional reference soil moisture,masked to initial extent,CC0-1.0
+environmental_current.tif,reference minus deterministic degradation,fictional degradation plus missing-data block,masked to current extent,CC0-1.0
+biotic_transition.tif,deterministic class rules,fictional native degraded regrowth and conversion classes,defined across initial extent,CC0-1.0

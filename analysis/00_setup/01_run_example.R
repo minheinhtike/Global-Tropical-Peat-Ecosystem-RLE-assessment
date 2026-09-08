@@ -4,6 +4,7 @@ suppressPackageStartupMessages({
 })
 
 source(file.path("R", "utils.R"))
+source(file.path("R", "rle_categories.R"))
 example_dir <- file.path(project_root(), "data", "example")
 output_dir <- Sys.getenv("PEATLAND_RLE_EXAMPLE_OUTPUT_DIR", unset = example_dir)
 output_dir <- ensure_dir(output_dir)
@@ -31,7 +32,7 @@ a3 <- do.call(rbind, lapply(list(
 }))
 a3$scenario <- rownames(a3)
 rownames(a3) <- NULL
-a3$category <- vapply(a3$decline_pct, assign_category_A3, character(1))
+a3$category <- vapply(a3$decline_pct, assign_category_a3, character(1))
 
 # The synthetic collapse value exists only to exercise the equation.
 collapse <- 0.10

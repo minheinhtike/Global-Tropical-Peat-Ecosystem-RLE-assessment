@@ -1,0 +1,8 @@
+path,algorithm,checksum
+demo/data/input/biotic_transition.tif,MD5,c09577e8efb388fee1406180fc1fcb2c
+demo/data/input/environmental_current.tif,MD5,21d48a38d84ae47199006ae602525821
+demo/data/input/environmental_reference.tif,MD5,2b2e7b82bfc90546b9569cc7d241903c
+demo/data/input/extent_1990.tif,MD5,294804476689b0bf11d9d9b4e2278099
+demo/data/input/extent_2024.tif,MD5,3fdde6fd0f75ca22ace7c622a3277fde
+demo/data/input/potential_extent.tif,MD5,97b89fa819d26afeec74341f4ea003e2
+demo/data/input/assessment_boundary.gpkg,not_fixed,not_fixed_due_to_geopackage_creation_metadata
