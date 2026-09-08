@@ -1,0 +1,12 @@
+name: Data issue
+description: Report provenance access quality or consistency concerns
+title: "data: "
+body:
+  - type: input
+    attributes: {label: Dataset ID, description: Use the ID from data_manifest.csv where possible.}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Issue, description: Do not attach restricted data or credentials.}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Provenance and rights evidence, description: Link provider version licence and citation evidence.}

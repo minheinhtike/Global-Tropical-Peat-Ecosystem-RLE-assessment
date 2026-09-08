@@ -1,0 +1,12 @@
+name: Bug report
+description: Report a reproducible software or website defect
+title: "bug: "
+body:
+  - type: textarea
+    attributes: {label: Observed behaviour, description: Include the exact error and affected file or page.}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Reproduction, description: Provide commands and a minimal non-sensitive example.}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Environment, description: Record R version packages and operating system.}

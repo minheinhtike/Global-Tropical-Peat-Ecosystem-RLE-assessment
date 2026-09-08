@@ -1,0 +1,13 @@
+name: Scientific method proposal
+description: Propose a change to assessment logic or interpretation
+title: "method: "
+body:
+  - type: textarea
+    attributes: {label: Proposed change, description: Identify criterion ecosystem units and affected outputs.}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Scientific justification, description: Cite RLE guidance and empirical support.}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Validation plan, description: Describe sensitivity checks regression tests and independent review.}
+    validations: {required: true}
