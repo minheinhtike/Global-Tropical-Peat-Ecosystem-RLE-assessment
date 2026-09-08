@@ -213,6 +213,37 @@ Indonesia_Peatland_RLE/
 └── references/
 ```
 
+# Workflow demonstration
+
+::: note-box
+<strong>Technical demonstration only:</strong> The fictional outputs below teach the repository workflow. They are not evidence about a real peat ecosystem and do not constitute a formally reviewed IUCN Red List of Ecosystems assessment.
+:::
+
+The lightweight demonstration validates bundled CC0 inputs, prepares equal-area ecosystem extent, runs Criteria A–D screens with explicit DD handling, performs status-aware synthesis, and produces maps, tables, checksums, logs, and a reproducible HTML report.
+
+```{=html}
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:15px 0">
+<div style="padding:10px;background:#eef6f0;border:1px solid #4a8c62">Validate</div>
+<div style="padding:10px;background:#eef6f0;border:1px solid #4a8c62">Prepare extent</div>
+<div style="padding:10px;background:#eef6f0;border:1px solid #4a8c62">Criteria A–D</div>
+<div style="padding:10px;background:#eef6f0;border:1px solid #4a8c62">Synthesize</div>
+<div style="padding:10px;background:#eef6f0;border:1px solid #4a8c62">Report</div>
+</div>
+```
+
+![](demo/expected/demonstration_map.png)
+
+```{r demo-summary, echo=FALSE, message=FALSE, warning=FALSE}
+demo_final <- read.csv("demo/expected/final_assessment.csv", check.names = FALSE)
+knitr::kable(
+  demo_final[c("ecosystem_name", "demonstration_category", "formal_category", "formal_status")],
+  col.names = c("Fictional ecosystem", "Illustrative screen", "Formal category", "Formal status"),
+  caption = "Reference software output. The illustrative screen must not be used as a formal assessment."
+)
+```
+
+Run `Rscript demo/run_demo.R` from the repository root. See the [demonstration guide](demo/README.md), [source runner](demo/run_demo.R), and [canonical functions](R/rle_workflow.R).
+
 # Introduction
 
 Indonesia contains some of the world’s most extensive tropical peat forest ecosystems, which support distinctive peat-swamp forests, major carbon stores, freshwater regulation, biodiversity, and the livelihoods and cultural values of local and Indigenous communities (Miettinen and Liew, 2010). Their ecological functioning depends on permanently waterlogged organic soils, intact forest structure, and hydrological processes that enable peat accumulation and limit decomposition. However, peat forest ecosystems across Indonesia are increasingly exposed to land conversion, drainage, fire, logging, infrastructure development, and climate-related pressures.
