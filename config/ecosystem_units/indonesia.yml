@@ -1,0 +1,16 @@
+ecosystem_units:
+  - id: idn_sumatra_peat
+    display_name: Sumatra
+    boundary_file: Sumatra.shp
+  - id: idn_kalimantan_peat
+    display_name: Kalimantan
+    boundary_file: Kalimantan.shp
+  - id: idn_maluku_peat
+    display_name: Maluku
+    boundary_file: Maluku.shp
+  - id: idn_papua_coastal_peat
+    display_name: Papua
+    boundary_file: Papua.shp
+  - id: idn_papua_inland_peat
+    display_name: Inland Papua
+    boundary_file: Inland_Papua.shp

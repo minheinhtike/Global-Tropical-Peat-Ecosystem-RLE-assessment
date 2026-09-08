@@ -254,5 +254,3 @@ run_criterion_C <- function(
 
   invisible(list(results = results, comparison = comparison, diagnostics = diagnostics, qc = qc))
 }
-
-if (sys.nframe() == 0L) run_criterion_C()

@@ -24,7 +24,7 @@ library(knitr)
 library(kableExtra)
 
 # Legacy exploratory script. The maintained A3/C entry point is
-# R/run_full_workflow.R. Keep data outside Git and configure it explicitly.
+# analysis/00_setup/02_run_full_workflow.R. Keep data outside Git and configure it explicitly.
 data_root <- Sys.getenv("PEATLAND_RLE_DATA_ROOT", unset = "")
 if (!nzchar(data_root)) {
   stop("Set PEATLAND_RLE_DATA_ROOT before running this legacy script.")
@@ -1067,4 +1067,3 @@ final_presentation_df %>%
   pack_rows("Criterion B", nrow(summary_A)+1, nrow(summary_A)+nrow(summary_B), label_row_css = "background-color: #eaebec; color: #333;") %>%
   pack_rows("Criterion C", nrow(summary_A)+nrow(summary_B)+1, nrow(summary_A)+nrow(summary_B)+nrow(summary_C), label_row_css = "background-color: #eaebec; color: #333;") %>%
   pack_rows("Criterion D", nrow(summary_A)+nrow(summary_B)+nrow(summary_C)+1, nrow(final_summary), label_row_css = "background-color: #eaebec; color: #333;")
-

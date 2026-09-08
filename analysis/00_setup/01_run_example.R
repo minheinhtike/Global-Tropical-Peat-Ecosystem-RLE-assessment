@@ -5,11 +5,15 @@ suppressPackageStartupMessages({
 
 source(file.path("R", "utils.R"))
 example_dir <- file.path(project_root(), "data", "example")
+output_dir <- Sys.getenv("PEATLAND_RLE_EXAMPLE_OUTPUT_DIR", unset = example_dir)
+output_dir <- ensure_dir(output_dir)
 required <- file.path(example_dir, c(
   "historical_peat_proxy.tif", "current_extent.tif", "soil_moisture_example.tif",
   "ecosystem_boundary.gpkg"
 ))
-if (any(!file.exists(required))) source(file.path("R", "make_example_data.R"))
+if (any(!file.exists(required))) {
+  source(file.path("workflows", "validation", "make_example_data.R"))
+}
 
 historical <- rast(file.path(example_dir, "historical_peat_proxy.tif"))
 current <- rast(file.path(example_dir, "current_extent.tif"))
@@ -42,8 +46,8 @@ c_result <- data.frame(
   note = "Synthetic calculation test; not an RLE conclusion."
 )
 
-write.csv(a3, file.path(example_dir, "example_A3_results.csv"), row.names = FALSE)
-write.csv(c_result, file.path(example_dir, "example_C_results.csv"), row.names = FALSE)
+write.csv(a3, file.path(output_dir, "example_A3_results.csv"), row.names = FALSE)
+write.csv(c_result, file.path(output_dir, "example_C_results.csv"), row.names = FALSE)
 
 plot_df <- as.data.frame(c(historical, current), xy = TRUE, na.rm = FALSE)
 plot_df$current_presence <- ifelse(is.na(plot_df$current_extent), 0, 1)
@@ -55,6 +59,6 @@ p <- ggplot(plot_df, aes(x, y)) +
   labs(title = "Synthetic A3 workflow test", fill = "Proxy class", x = NULL, y = NULL) +
   theme_void() +
   theme(legend.position = "bottom")
-ggsave(file.path(example_dir, "example_A3_figure.png"), p, width = 6, height = 5, dpi = 160)
+ggsave(file.path(output_dir, "example_A3_figure.png"), p, width = 6, height = 5, dpi = 160)
 
-message("Example run complete. Results and figure are in data/example.")
+message("Example run complete. Results and figure are in ", output_dir, ".")

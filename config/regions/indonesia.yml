@@ -1,0 +1,11 @@
+region_id: indonesia
+display_name: Indonesia
+data_subdirectory: Indonesia
+current_extent:
+  relative_path: peatland_shp/2024_co1.shp
+  ecosystem_field: Peat_lvl4
+  year: 2024
+regional_boundaries_directory: Regional_Shp
+notes: >-
+  Paths are relative to PEATLAND_RLE_DATA_ROOT. Redistribution and formal
+  authority of the regional boundary and derived extent layers require review.

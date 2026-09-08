@@ -157,5 +157,3 @@ run_criterion_A3 <- function(
 
   invisible(results)
 }
-
-if (sys.nframe() == 0L) run_criterion_A3()

@@ -54,5 +54,3 @@ run_assessment_summary <- function(output_root = file.path(project_root(), "outp
   write.csv(summary, file.path(output_root, "tables", "assessment_summary.csv"), row.names = FALSE)
   invisible(summary)
 }
-
-if (sys.nframe() == 0L) run_assessment_summary()

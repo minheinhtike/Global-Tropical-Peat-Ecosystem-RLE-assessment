@@ -1,0 +1,15 @@
+project:
+  status: preliminary
+  geographic_scope: tropical_peat_ecosystems
+  canonical_repository: Global-Tropical-Peat-Ecosystem-RLE-assessment
+spatial:
+  equal_area_crs: EPSG:6933
+  aoo_grid_size_m: 10000
+temporal:
+  current_extent_year: 2024
+  mapbiomas_year_start: 1990
+  mapbiomas_year_end: 2024
+criteria:
+  assessed: [A, B, C, D]
+  criterion_c_formal_status: DD
+  criterion_a3_formal_status: DD

@@ -1,3 +1,11 @@
+# Purpose: orchestrate the maintained A3/C revision and preliminary summary.
+# Inputs: external data root documented in data/metadata/data_manifest.csv.
+# Outputs: criterion A3/C and integrated preliminary output tables and figures.
+# Dependencies: terra, ggplot2, reusable functions under R/.
+# Expected CRS/resolution: see the called criterion scripts and manifest.
+# Assessment period: mixed 1990-2025 plus A3 potential-extent proxy.
+# Maintainer: repository maintainers. Last substantive update: 2026-08-21.
+# Run: Rscript analysis/00_setup/02_run_full_workflow.R
 source(file.path("R", "utils.R"))
 source(file.path("R", "criterion_A3.R"))
 source(file.path("R", "criterion_C.R"))
