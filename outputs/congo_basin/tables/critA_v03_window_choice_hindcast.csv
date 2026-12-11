@@ -1,0 +1,13 @@
+"product","window","form","ratio.median_ratio","ratio.median_abs_log2","ratio.within_2x"
+"hansen30","last 10 years","accel",2,0.95,0.5
+"tmf","last 10 years","accel",3.52,1.81,0.33
+"hansen30","since 2000","accel",1.73,0.78,0.58
+"tmf","since 2000","accel",2.51,1.33,0.42
+"hansen30","last 10 years","logistic",1,0.51,0.75
+"tmf","last 10 years","logistic",2.02,0.99,0.5
+"hansen30","since 2000","logistic",1.1,0.39,0.75
+"tmf","since 2000","logistic",2.29,1.19,0.42
+"hansen30","last 10 years","mean",0.3,1.72,0.08
+"tmf","last 10 years","mean",0.49,1.04,0.5
+"hansen30","since 2000","mean",0.26,1.94,0
+"tmf","since 2000","mean",0.43,1.21,0.33
